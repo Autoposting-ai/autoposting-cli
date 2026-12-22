@@ -1,0 +1,29 @@
+{
+  "head": "804494724edc7d713bd4ba0dbc8508f5680a2bc7",
+  "base": {
+    "ref": "origin/main",
+    "commit": "eb14203192d8f18f34cf7ef0bd2291fab3ad9f1a",
+    "tree": "51477c4c9b03c9a64174540a129827138005e860",
+    "tip": "eb14203192d8f18f34cf7ef0bd2291fab3ad9f1a",
+    "source": "explicit"
+  },
+  "sealed_at": "2026-12-22T12:07:41.545Z",
+  "version": "",
+  "files": {
+    "phases.json": "988fbba9ffefd2a06b97a7a4b56809c159e8fe17331f737f0e477e9cb7638293",
+    "findings.jsonl": "0b61db97ceab6c8e235c54700b2476faa350b595ff44aaf98f34f8c4aa16a4db",
+    "command-times.jsonl": "e75368509292554b4f351afbaeaa050362ff270fb448c7a8d9e021651c74af5c",
+    "timing.md": "8fc4711da52fc2d078fbc72c88e37b978a5e35ea82f2cea8b05c8647d286b7c3",
+    "timing.json": "a452ee498761647f286370dc560b6b4ad7636ee673e007dbc3ba0a02b390c261",
+    "context/manifest.json": "be750e05d5851fe86cdd5f260c119697556ee78c9e159d026d335fa9d0cfdeeb",
+    "evidence/adversarial.md": "500a54b3934d2a433a7972c5e8dcb4cde425441e2c043aa0f9b789dc41e1e8e7",
+    "evidence/debt.md": "2a91e394cf9f1d2327ebb1f6e99884e2a45f32204fbd5271bd84cc9d54fb2836",
+    "evidence/regression.md": "8778a55ff9a3c6b16063e7d1c24416f60dfbf36e09d44ddef55818e5797ec369",
+    "evidence/review.md": "e3fbddd1f7c0812ea37b2dffc2e1b8aa385a529f9b69c92e05bb383ae34d09fe",
+    "evidence/security.md": "b03e8dfc501055be40e4b37666ceef430eb77b9cd9b27aca95a5d7804804a4e9",
+    "evidence/spec.md": "b5f9fe248699849d7d495ea02480e042ba7347461373358ed3bcd02d5824e6da",
+    "evidence/verification.md": "dbc383b7337c2152d7e0d8c4329b399b626550ce5d3b7a5d2bb0e119d3581ecf",
+    "evidence.json": "6c15acb542f70860a24c13bcf07e95df67a0e6d25501697ff39c235a52895725"
+  },
+  "truncated": []
+}

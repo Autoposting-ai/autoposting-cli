@@ -1,0 +1,4 @@
+{"name":"command","elapsed_seconds":7.852,"budget_seconds":480,"exit_code":0,"limit":"command","timed_out":false}
+{"name":"npm run typecheck","elapsed_seconds":0.212,"budget_seconds":480,"exit_code":0,"limit":"command","timed_out":false}
+{"name":"baseline-aware lint (HEAD)","elapsed_seconds":0.402,"budget_seconds":480,"exit_code":1,"limit":"command","timed_out":false}
+{"name":"baseline-aware lint (base)","elapsed_seconds":0.396,"budget_seconds":480,"exit_code":1,"limit":"command","timed_out":false}

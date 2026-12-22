@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "generated_at": "2026-12-22T12:06:20Z",
+  "repository": {
+    "name_with_owner": "Autoposting-ai/autoposting-cli",
+    "git_remote_identity": "c4c7a6b9ecdaabf21de61426becf7e17a37ea975"
+  },
+  "base": {
+    "ref": "origin/main",
+    "commit": "eb14203192d8f18f34cf7ef0bd2291fab3ad9f1a",
+    "tree": "51477c4c9b03c9a64174540a129827138005e860",
+    "tip": "eb14203192d8f18f34cf7ef0bd2291fab3ad9f1a",
+    "source": "explicit"
+  },
+  "head": {
+    "ref": "fix/package-links",
+    "commit": "804494724edc7d713bd4ba0dbc8508f5680a2bc7",
+    "tree": "85a6e4b3182277bd0dbadf4049e390bda792ce2c"
+  },
+  "diff": {
+    "digest": "3494031b09d36f204eefccd46ffeef28c8cf6d80f036413bc91f2b3ae78bfda6"
+  },
+  "phases": [
+    {
+      "number": 0,
+      "name": "preflight",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 1,
+      "name": "spec",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/spec.md"
+    },
+    {
+      "number": 2,
+      "name": "static",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 3,
+      "name": "tests",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 4,
+      "name": "regression",
+      "verdict": "SKIP",
+      "evidence": ".preprgate/evidence/regression.md"
+    },
+    {
+      "number": 5,
+      "name": "review",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/review.md"
+    },
+    {
+      "number": 6,
+      "name": "zero-tech-debt",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/debt.md"
+    },
+    {
+      "number": 7,
+      "name": "react-health",
+      "verdict": "SKIP",
+      "evidence": "no React detected"
+    },
+    {
+      "number": 8,
+      "name": "security",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/security.md"
+    },
+    {
+      "number": 9,
+      "name": "adversarial",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/adversarial.md"
+    },
+    {
+      "number": 10,
+      "name": "review-verification",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/verification.md"
+    },
+    {
+      "number": 11,
+      "name": "final-verification",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    }
+  ],
+  "commands": [
+    {
+      "command": "run-checks.out (gate deterministic checks)",
+      "exit_code": 0,
+      "duration_ms": 10000,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": "[REPO]/.preprgate/published-pr/run-checks.out.safe",
+        "digest": "9ae1684442796bf3b3bf262dd14b918a21f2cd18cb4fc1c5338b26dc9eae3e99",
+        "excerpt": "== preprgate deterministic checks ==\n→ npm run typecheck\n  ✓ cached PASS (typecheck inputs unchanged)\n→ baseline-aware lint\n  ✓ cached PASS (lint inputs unchanged)\n→ full test suite deferred to repository CI (no repository-declared affected command)\n→ production build deferred to repository CI\n→ secret grep\n  ✓ ok\n→ hermeticity (CI-parity) probe\n  · INFO: env vars referenced in code but not in any committed .env.example: AUTOPOSTING_API_KEY,AUTOPOSTING_BASE_URL,AUTOPOSTING_SDK_VERSION,AUTOPOSTING_TEST_CLI,XDG_CONFIG_HOME — CI must provide them or tests may fail\n  ✓ hermeticity probe done\n== SEALED at 804494724edc — push is now authorized for this exact HEAD: git push origin fix/package-links ==\n── preprgate heartbeat 2026-12-22 12:06:20 UTC ──\n  [████████████████████████] 100%  13/13 phases\n  lane:   full: 8 files, 1855 diff lines (exceeds fast-lane budget)\n  HEAD:   804494724edc\n  status: ✅ SEALED — awaiting draft/CI publication\n  completed: 0 preflight, 1 spec, 2 static, 3 tests, 4 regression, 5 review, 6 quality, 7 react-health, 8 security, 9 bug-hunt, 10 verify-review, 11 final-verify\n  active:    —\n  failed:    —\n  next:      —\n  budget:    565s elapsed · 335s remaining (900s shared attempt)\n  phase budgets: 0:900s 1:900s 2:900s 3:900s 4:900s 5:900s 6:900s 7:900s 8:900s 9:900s 10:900s 11:900s\n  0:✓ 1:✓ 2:✓ 3:✓ 4:s 5:✓ 6:✓ 7:s 8:✓ 9:✓ 10:✓ 11:✓ 12:✓\ntiming: .preprgate/timing.md (script 8.9s, idle 308.1s)\n== all deterministic checks passed ==\nexit 0\n"
+      }
+    }
+  ],
+  "narrative": {
+    "title": "Link the npm packages to their site and source",
+    "problem": "The published packages @​autoposting.ai/sdk and @​autoposting.ai/cli have no description, homepage or repository field. Tools and agents that look for our SDK cannot tell that the packages belong to autoposting.ai. The shipped dependencies also had known advisories in 9 packages, and the release job stops on those.",
+    "scope": "Package manifests, changelogs, lock file and lint setup. No application source file changed.",
+    "requirements": [
+      "Both packages name their description, homepage and source repository.",
+      "The release job's dependency audit passes.",
+      "The repository uses tsrs for type checks and oxlint for linting."
+    ],
+    "changes": [
+      "Version 0.5.6 of both packages, with description, homepage and repository fields and a changelog entry.",
+      "Ten shipped dependencies updated in the lock file. npm audit --omit=dev goes from 9 packages to 0.",
+      "Type checks run with tsrs. Lint runs oxlint for the first time: the old lint command did nothing, because no package had a lint script. ESLint is removed."
+    ],
+    "decisions": [
+      "Dependency updates use versions that are at least seven days old, not the newest ones from the last day.",
+      "Lint is not a CI step yet. The first real lint run reports old findings that this change does not touch."
+    ],
+    "zero_debt": "The unused ESLint dependency and the empty lint task are removed. No alias or compatibility path was kept.",
+    "security": "Secret, code and dependency scans report nothing new. All packages come from the npm registry with integrity hashes, and there are no new install scripts. Fourteen older advisories remain in development tools only.",
+    "regression": "Type check, build and the packed-package smoke test pass locally. The full test suite was not run locally; it runs in this repository's CI on Node 20 and 22.",
+    "compatibility": "The SDK and CLI behave as before. The MCP server starts and lists 68 tools.",
+    "rollback": "Revert the merge. Nothing is published until a v0.5.6 tag is pushed.",
+    "risks": [
+      "The MCP SDK's HTTP adapter moved to a new major version. The CLI uses only the stdio transport, which was started and checked."
+    ],
+    "gaps": [
+      "The full test suite is left to CI.",
+      "The first real lint run reports 1,218 old findings. They are reported here and not fixed.",
+      "The READMEs still say 51 MCP tools; the server lists 68.",
+      "The lint preset asks for Node 22.18 or newer. On Node 20 the install prints a warning."
+    ],
+    "closes": []
+  },
+  "telemetry": {
+    "elapsed_ms": 10000,
+    "unique_trees": 1,
+    "command_runs": 1,
+    "avoided_runs": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "unique_slices": 0,
+    "context_bytes": 1946,
+    "judgment_dispatches": 0,
+    "token_usage": null
+  }
+}
