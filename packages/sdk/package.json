@@ -1,6 +1,13 @@
 {
   "name": "@autoposting.ai/sdk",
-  "version": "0.5.5",
+  "version": "0.5.6",
+  "description": "TypeScript SDK for AI-powered social media automation.",
+  "homepage": "https://autoposting.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Autoposting-ai/autoposting-cli.git",
+    "directory": "packages/sdk"
+  },
   "license": "MIT",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -25,7 +32,7 @@
   "scripts": {
     "build": "tsup",
     "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsrs --noEmit"
   },
   "devDependencies": {
     "msw": "^2.14.6",
