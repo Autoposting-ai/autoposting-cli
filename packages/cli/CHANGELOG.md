@@ -1,5 +1,13 @@
 # autoposting-cli
 
+## 0.5.6
+
+### Patch Changes
+
+- Add the description, homepage and source repository to the published package.
+- Updated dependencies
+  - @autoposting.ai/sdk@0.5.6
+
 ## 0.5.5
 
 ### Patch Changes
